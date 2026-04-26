@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LibSys</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 LibSys Admin</div>
+        <div class="nav-links">
+            <span id="welcome-msg"></span>
+            <div class="theme-switch-wrapper nav-item">
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round"></div>
+                </label>
+            </div>
+            <button id="logout-btn" class="btn outline-btn nav-item">Logout</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('manage-books')">Manage Books</button>
+            <button class="tab-btn" onclick="switchTab('all-transactions')">All Transactions</button>
+        </div>
+
+        <!-- Manage Books Tab -->
+        <section id="manage-books-tab" class="tab-content active">
+            <div class="action-bar">
+                <div class="search-bar">
+                    <input type="text" id="admin-search-input" placeholder="Search books...">
+                    <button class="btn primary-btn" onclick="fetchAdminBooks()">Search</button>
+                </div>
+                <button class="btn success-btn" onclick="openAddBookModal()">+ Add New Book</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>ISBN</th>
+                            <th>Qty</th>
+                            <th>Avail</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-books-tbody">
+                        <!-- Books will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- All Transactions Tab -->
+        <section id="all-transactions-tab" class="tab-content">
+            <div class="table-container">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Book Title</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Returned</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-history-tbody">
+                        <!-- History will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Book Modal -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeBookModal()">&times;</span>
+            <h2 id="modal-title">Add New Book</h2>
+            <form id="book-form" class="auth-form">
+                <input type="hidden" id="book-id">
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" id="book-title" required>
+                </div>
+                <div class="input-group">
+                    <label>Author</label>
+                    <input type="text" id="book-author" required>
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <input type="text" id="book-category" required>
+                </div>
+                <div class="input-group">
+                    <label>ISBN</label>
+                    <input type="text" id="book-isbn" required>
+                </div>
+                <div class="input-group">
+                    <label>Quantity</label>
+                    <input type="number" id="book-quantity" min="1" required>
+                </div>
+                <div class="error-msg" id="modal-error"></div>
+                <button type="submit" class="btn primary-btn" id="modal-submit-btn">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
